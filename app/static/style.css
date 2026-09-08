@@ -1,0 +1,67 @@
+:root {
+  --bg: #0f1419;
+  --panel: #171e26;
+  --line: #2a3440;
+  --text: #e8eef4;
+  --muted: #93a1b0;
+  --accent: #5ee0b5;
+  --warn: #f0b429;
+  --err: #f07178;
+  --drop: #7ee787;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  background: radial-gradient(1200px 500px at 10% -10%, #1b2a24 0%, var(--bg) 45%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+header h1 { margin: 0 0 8px; font-size: 1.8rem; letter-spacing: -0.03em; }
+.sub { color: var(--muted); margin: 0 0 28px; }
+
+.meta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+.pill {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.pill strong { color: var(--accent); font-weight: 600; }
+
+table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.price { font-variant-numeric: tabular-nums; font-weight: 600; }
+.error { color: var(--err); font-size: 0.85rem; }
+.muted { color: var(--muted); }
+.actions { display: flex; gap: 10px; align-items: center; }
+
+button, .btn {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font: inherit;
+}
+button:hover, .btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.chart-box {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 16px 16px 8px;
+  margin-top: 8px;
+}
+
+code { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.85em; color: var(--warn); }

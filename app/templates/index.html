@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Price Tracker</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Price tracker</h1>
+      <p class="sub">Collection, SQL history, FastAPI. Demo products are seeded on first run.</p>
+    </header>
+    <div class="meta">
+      <div class="pill">Schedule: every <strong>{{ interval }} min</strong></div>
+      <div class="pill">Telegram: <strong>{{ "on" if telegram else "off" }}</strong></div>
+      <div class="pill"><a href="/docs">OpenAPI docs</a></div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Latest</th>
+          <th>Target</th>
+          <th>Engine</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in products %}
+        <tr>
+          <td>
+            <a href="/products/{{ row.product.id }}">{{ row.product.name }}</a>
+            <div class="muted">{{ row.product.url }}</div>
+            {% if row.product.last_error %}<div class="error">{{ row.product.last_error }}</div>{% endif %}
+          </td>
+          <td class="price">
+            {% if row.latest %}
+              {{ row.latest.price }} {{ row.latest.currency }}
+              <div class="muted">{{ row.latest_at }}</div>
+            {% else %}
+              <span class="muted">no snapshots yet</span>
+            {% endif %}
+          </td>
+          <td>{% if row.product.target_price %}{{ row.product.target_price }} {{ row.product.currency }}{% else %}—{% endif %}</td>
+          <td><code>{{ row.product.engine }}/{{ row.product.extractor }}</code></td>
+          <td class="actions">
+            <form method="post" action="/api/products/{{ row.product.id }}/check" onsubmit="return checkNow(event, this)">
+              <button type="submit">Check now</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="muted">No products. POST /api/products to add one.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <script>
+    async function checkNow(event, form) {
+      event.preventDefault();
+      const res = await fetch(form.action, { method: "POST" });
+      if (!res.ok) {
+        alert("Check failed: " + res.status);
+        return false;
+      }
+      location.reload();
+      return false;
+    }
+  </script>
+</body>
+</html>
